@@ -1,0 +1,179 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { PERSON_ID, SITE_URL, personJsonLd } from '../lib/person';
+
+// DRAFT: price waits on Dennis's decision.
+const price = 7500;
+const priceText = `$${price.toLocaleString('en-US')}`;
+
+const title = 'Paywall and Pricing Help for Subscription Apps | Dennis Lysenko';
+const description = `I help subscription apps earn more from the users they already have: paywalls, pricing, onboarding and engagement. Starts with a two-week review for ${priceText}.`;
+const path = '/app-monetization/';
+
+const fit = [
+  'Lots of people use the app, but few of them subscribe or you are lagging behind competitors in revenue-per-install (maybe you looked on Sensor Tower).',
+  'You did some paywall testing and managed to make some numbers look better, but revenue stays stubbornly stuck.',
+  'You don’t know why people are or aren’t purchasing. Is it too expensive? Is the subscription offered at the wrong time? You aren’t sure yet.',
+  'Somebody picked the prices at launch and nobody has touched them since.',
+];
+
+const work = [
+  'Onboarding: whether people get to an "aha moment" before you ask them to pay.',
+  'Engagement: what the people who stick around do, that everyone else doesn’t.',
+  'Paywall: when & how many times it shows, what it says, and which plan it pushes.',
+  'Pricing: monthly and yearly prices, intro offers, and pricing by country.',
+  'Cancellations: what you offer someone who’s about to leave.',
+  'Leaks: old prices that are still for sale, or discounts going to people who would have paid full price.',
+];
+
+const review = [
+  'A list of where you’re losing money or engagement, biggest first.',
+  'The one test I’d run first, with a reason why it’s first.',
+  'That test built and ready to launch.',
+  'How we’ll know if it worked, and when we’d pull it.',
+];
+
+const faqs = [
+  {
+    q: 'Should I hire a freelancer, an agency or someone full time?',
+    a: 'The only reason I’d go with an agency is if you want to attack all angles and have time to keep an eye on the hours. Agencies have more manpower and can handle more ‘nice-to-haves’ in a shorter time. I can do a lot of that too, but I stick to only what matters most after analyzing data and stay mindful of both of our resources.\n\nIf you want someone available all the time, for whatever comes up that day, I’d hire someone full time. Just make sure you have enough work to fill their week, because you’re paying for it either way.\n\nI make sense when you want one experienced person to have the biggest impact on your revenue in the shortest time, with as few headaches as possible. I’ll filter unimportant things out before they even land on your plate.',
+  },
+  {
+    q: 'Which tools do you work with?',
+    a: 'RevenueCat, Superwall, Adapty, and Stripe/Paddle for web checkout. You don’t need to switch tools to work with me.',
+  },
+  {
+    q: 'What access do you need?',
+    a: 'Read-only access to your subscription and analytics tools is enough to start. I only need more than that when we build the test.',
+  },
+  {
+    q: 'What if my app is small?',
+    a: 'A price test needs a lot of people before it tells you anything. If your app isn’t at that point yet, I’ll say so before you pay me.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personJsonLd,
+    {
+      '@type': 'Service',
+      '@id': `${SITE_URL}${path}#service`,
+      name: 'Two-week paywall and pricing review',
+      serviceType: 'Subscription app monetization',
+      description,
+      url: `${SITE_URL}${path}`,
+      provider: { '@id': PERSON_ID },
+      offers: { '@type': 'Offer', price, priceCurrency: 'USD', url: `${SITE_URL}${path}` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${path}#faq`,
+      mainEntity: faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
+
+const h2 = 'text-2xl md:text-3xl font-bold mb-4 text-[--color-text]';
+const body = 'text-lg text-[--color-text-muted] leading-relaxed';
+const list = `${body} list-disc pl-6 space-y-2`;
+const link = 'text-[--color-accent] underline underline-offset-4';
+const mailto = 'mailto:dennis@dennislysenko.tech?subject=Paywall%20and%20pricing%20review';
+---
+
+<Layout title={title} description={description} path={path} jsonLd={jsonLd}>
+  <main class="max-w-3xl mx-auto px-6 py-20 space-y-16">
+    <header>
+      <p class="text-[--color-text-muted] mb-4 tracking-wide uppercase text-sm">
+        <a href="/">Dennis Lysenko</a>
+      </p>
+      <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight text-[--color-text]">
+        Paywalls, pricing and growth for subscription apps
+      </h1>
+      <div class={`${body} space-y-4`}>
+        <p>
+          My services are best-placed when people already use your app, but you feel like you could be making more money.
+        </p>
+        <p>
+          I look at the whole app, from the first time someone opens it, through when they make their decision to pay or
+          not to pay, all the way to the day they cancel. Then, I find where you’re leaving money or engagement on the
+          table. We test the fixes with real data, instead of guessing.
+        </p>
+        <p>
+          I’m a mobile engineer & designer too, so I can design and build the changes myself. Some teams call this a fractional growth product manager.
+        </p>
+        <p>I have room for one more client right now, if it’s a good fit.</p>
+      </div>
+      <a href={mailto} class="btn btn-primary mt-8">Email me about your app</a>
+    </header>
+
+    <section>
+      <h2 class={h2}>Is this you?</h2>
+      <ul class={list}>{fit.map((item) => <li>{item}</li>)}</ul>
+      <p class={`${body} mt-4`}>
+        I can help the most once you have about 100,000 monthly users or $20k a month in revenue. If your main problem is getting downloads, I would advise you to look for a growth marketer first.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>What I look at</h2>
+      <p class={`${body} mb-4`}>
+        The paywall is the obvious place to start, but it’s often not the whole problem. So I go through all of it:
+      </p>
+      <ul class={list}>{work.map((item) => <li>{item}</li>)}</ul>
+    </section>
+
+    <section>
+      <h2 class={h2}>Start with a two-week review: {priceText}</h2>
+      <p class={`${body} mb-4`}>The price is fixed. I go through your app and your data, and after two weeks you get:</p>
+      <ul class={list}>{review.map((item) => <li>{item}</li>)}</ul>
+      <p class={`${body} mt-4`}>
+        If you hire me for a bigger project within 30 days of the review, I’ll take this {priceText} off the price.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>How I judge a test</h2>
+      <p class={body}>
+        A paywall can get you more trials and still lose you money. I look at what people end up paying after refunds, and whether they stick around. If you already have RevenueCat tests running, you can check them with my free{' '}
+        <a class={link} href="https://tools.dennislysenko.tech/ab-test-evaluator">A/B Test Evaluator</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>Who you’d be working with</h2>
+      <p class={body}>
+        I’ve been making apps for more than 10 years, with 15 shipped and over $6M in revenue generated. One that I built
+        from scratch made $650K in its first year. You can see <a class={link} href="/#work">the apps here</a>.
+      </p>
+    </section>
+
+    <section>
+      <h2 class={h2}>Common questions</h2>
+      <div class="space-y-6">
+        {faqs.map(({ q, a }) => (
+          <div>
+            <h3 class="text-xl font-semibold mb-2 text-[--color-text]">{q}</h3>
+            <div class={`${body} space-y-4`}>{a.split('\n\n').map((part) => <p>{part}</p>)}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class={h2}>Tell me about your app</h2>
+      <p class={`${body} mb-6`}>
+        Send me the App Store link and what’s bothering you about it. I’ll tell you if I’m the right person, and if I’m not, I’ll say that too.
+      </p>
+      <div class="flex flex-wrap gap-4">
+        <a href={mailto} class="btn btn-primary">dennis@dennislysenko.tech</a>
+        <a href="https://www.linkedin.com/in/dennis-lysenko-2038aa57/" class="btn btn-secondary">LinkedIn</a>
+        <a href="https://www.upwork.com/freelancers/dennisl" class="btn btn-secondary">Upwork</a>
+      </div>
+    </section>
+  </main>
+</Layout>

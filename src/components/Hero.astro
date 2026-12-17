@@ -27,7 +27,7 @@ const { name, title, tagline, stats = [] } = Astro.props;
     </p>
 
     <p class="text-base text-[--color-text-muted] italic mt-4 opacity-75">
-      Always learning. Right now that means shipping 10x faster with AI, and enhancing everything from ASO to design to QA.
+      Always learning. Right now that means integrating AI chat-based interfaces into consumer and B2B apps.
     </p>
 
     {stats.length > 0 && (
@@ -41,8 +41,11 @@ const { name, title, tagline, stats = [] } = Astro.props;
       </div>
     )}
 
-    <div class="flex gap-4 mt-10">
-      <a href="#work" class="btn btn-primary">
+    <div class="flex flex-wrap gap-4 mt-10">
+      <a href="/app-monetization/" class="btn btn-primary">
+        Paywall and Pricing Help
+      </a>
+      <a href="#work" class="btn btn-secondary">
         View Work
       </a>
       <a href="#contact" class="btn btn-secondary">

@@ -1,21 +1,27 @@
 ---
 import '../styles/global.css'
 import ThemeSwitcher from '../components/ThemeSwitcher.astro';
+import { LABEL, SITE_URL } from '../lib/person';
 
 interface Props {
   title: string;
   description?: string;
   image?: string;
+  path?: string;
+  jsonLd?: object;
 }
 
 const {
   title,
-  description = "10+ years shipping apps, $6M+ in revenue generated. I help founders skip the expensive lessons: the hundred small decisions that determine whether you scale or start over.",
-  image = "og-image.png"
+  description = "I help founders with paywalls, pricing and growth for subscription apps. 10+ years in apps, 15 shipped, $6M+ in revenue generated.",
+  image = "og-image.png",
+  path = "/",
+  jsonLd,
 } = Astro.props;
 
-const siteUrl = "https://dennislysenko.tech";
-const ogImageUrl = `${siteUrl}/${image}`;
+const pageUrl = `${SITE_URL}${path}`;
+const ogImageUrl = `${SITE_URL}/${image}`;
+const imageAlt = `Dennis Lysenko, ${LABEL}`;
 ---
 
 <!doctype html>
@@ -29,27 +35,27 @@ const ogImageUrl = `${siteUrl}/${image}`;
     <meta name="robots" content="index, follow" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href={siteUrl} />
+    <link rel="canonical" href={pageUrl} />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={siteUrl} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Dennis Lysenko — Fractional Product Partner" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta property="og:site_name" content="Dennis Lysenko" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={siteUrl} />
+    <meta name="twitter:url" content={pageUrl} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
-    <meta name="twitter:image:alt" content="Dennis Lysenko — Fractional Product Partner" />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
     <!-- Favicons -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -68,6 +74,8 @@ const ogImageUrl = `${siteUrl}/${image}`;
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Young+Serif&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
 
     <title>{title}</title>
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Restore saved theme before render to prevent flash -->
     <script is:inline>

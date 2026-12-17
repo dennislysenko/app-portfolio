@@ -7,12 +7,13 @@ import Tools from '../components/Tools.astro';
 import Writing from '../components/Writing.astro';
 import OffTheClock from '../components/OffTheClock.astro';
 import Contact from '../components/Contact.astro';
+import { LABEL, PERSON_ID, SITE_URL, personJsonLd } from '../lib/person';
 
 // Customize these values
 const siteConfig = {
   name: "Dennis Lysenko",
-  title: "Fractional Product Partner",
-  tagline: "Helping founders skip the expensive lessons: the hundred small decisions that determine whether you scale or start over.",
+  title: LABEL,
+  tagline: "I help apps with real traffic make good money from their paywalls and pricing, without selling out. Skip the expensive lessons that decide if you scale or start over.",
   stats: [
     { number: "10+", label: "Years in Apps" },
     { number: "15", label: "Apps Shipped" },
@@ -57,9 +58,23 @@ const siteConfig = {
   linkedin: "dennis-lysenko-2038aa57",
   upwork: "https://www.upwork.com/freelancers/dennisl",
 };
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    personJsonLd,
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      url: `${SITE_URL}/`,
+      name: siteConfig.name,
+      publisher: { '@id': PERSON_ID },
+    },
+  ],
+};
 ---
 
-<Layout title={`${siteConfig.name} — ${siteConfig.title}`}>
+<Layout title={`${siteConfig.name} | ${siteConfig.title}`} jsonLd={jsonLd}>
   <main>
     <Hero
       name={siteConfig.name}
